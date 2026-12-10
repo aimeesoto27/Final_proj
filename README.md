@@ -36,3 +36,4 @@ Finally, since the data does not reveal any personal or sensitive information ab
 to present my findings to policy makers without having to further clean my data. However, I would want to make
 it easier to digest and more accessible to people outside of data analytics. 
 
+AI Policy: I used AI to help me with the confusion matrix in the ML file. I needed to know how to code for the matrix.
