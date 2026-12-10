@@ -148,7 +148,7 @@ cat("Test accuracy:", round(acc1_test * 100, 1), "%\n")
 cat("Sensitivity:", round(sens1 * 100, 1), "%\n")
 cat("Specificity:", round(spec1 * 100, 1), "%\n")
 
-#Test accuracy (91.2%) is very close to training accuracy(91.5%). This may because of how simple the model is, sometimes a simple model is better than a more complex one.
+#Test accuracy (91.2%) is very close to training accuracy(91.5%). This may be because of how simple the model is; sometimes a simple model is better than a more complex one.
 
 #model 2 predictions and accuracy
 pred2_test <- predict(model2, newdata = test_data, type = "class")
@@ -178,5 +178,28 @@ cat("Test accuracy:", round(acc2_test * 100, 1), "%\n")
 cat("Sensitivity:", round(sens2 * 100, 1), "%\n")
 cat("Specificity:", round(spec2 * 100, 1), "%\n")
 
-#Here the test accuracy (91.3%) is very close to training accuracy(91.5%). While very similar to the first model is it slightly better. This may be because of the third predictor allowing for more accuract predictions.
+rpart.rules(model1)
+rpart.rules(model2)
+
+#Here, the test accuracy (91.3%) is very close to the training accuracy (91.5%). While very similar to the first model, it is slightly better. This may be because the third predictor allows for more accurate predictions
+
+
+#Model comparison: I would choose model 1 because model 2 only sees a very slight improvement (0.01%) and it is not enough to justify having a more complex model that is harder to maintain and interpret over model 1.
+
+#Interpretation: The first and only split in both model is sr_type which is service request type. This means both models deemed it the first useful distinction for separating requests between those that were completed in less
+#than 5 days and those that were completed after 5 days. For requests in model 1 requests of 311 information, aircraft noise complaint, or fire safety inspection the model predicts it will be completed within 5 days. Then 
+#requests of abandoned vehicles, alley light out, or alley pothole complaint are predicted to take more than 5 days to complete. Model 2 has the same results. For requests in model 2 requests of 311 information, aircraft noise complaint, 
+#or fire safety inspection the model predicts it will be completed within 5 days. Finally, requests of abandoned vehicles, alley light out, or alley pothole complaint are predicted to take more than 5 days to complete.A false positive
+#in either model would mean a request in the model was predicted to be completed within 5 days but it actually took longer. This would mean residents in the city would have to wait longer for their requests to be completed and their
+#voices heard. A false negative in both models would mean a request in the model was predicted to be completed after 5 days but it actually took less time and was completed within 5 days. This would most likely make residents happy.
+
+
+
+
+
+
+
+
+
+
 
