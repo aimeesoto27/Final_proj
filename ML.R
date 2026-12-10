@@ -43,3 +43,44 @@ data <- data[, !names(data) %in% c(
   "electrivity_grid", #no need for this column
   "parent_sr_number" #no need for this column
 )]
+
+clean_complaints <- data %>%
+  mutate(
+    created_date = as_datetime(created_date),
+    completed_date = as_datetime(closed_date),
+    days_to_resolve = as.numeric(
+      difftime(closed_date, created_date, units = "days")
+    ),
+    quick_resolve = if_else(days_to_resolve <= 5, 1, 0),
+    ward = as.numeric(ward),
+    community_area = as.numeric(community_area),
+    sr_type = as.factor(sr_type),
+    owner_department = as.factor(owner_department)
+  ) %>%
+  filter(
+    status == "Completed",
+    !is.na(quick_resolve),
+    !is.na(ward),
+    !is.na(longitude),
+    !is.na(latitude),
+    !is.na(sr_type)
+  ) %>%
+  select(sr_number, ward, community_area, sr_type, days_to_resolve, quick_resolve, 
+         owner_department, longitude, latitude)
+
+#inspect outcomes
+table(clean_complaints$owner_department)
+
+table(clean_complaints$quick_resolve)
+
+#train-test split
+
+
+
+
+
+
+
+
+
+
