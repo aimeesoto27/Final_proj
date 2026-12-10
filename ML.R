@@ -92,8 +92,32 @@ tree_control <- rpart.control(
 )
 
 
+# Model 1: community area + service request type
+model1 <- rpart(
+  quick_resolve ~ community_area + sr_type,
+  data = train_data,
+  method = "class",
+)
 
+rpart.plot(
+  model1, 
+  main = "Model 1: Community Area + SR Type", 
+  fallen.leaves = TRUE
+  )
 
+# Model 2: community area + service request type + owner department
+model2 <- rpart(
+  quick_resolve ~ community_area + sr_type + owner_department,
+  data = train_data,
+  method = "class",
+  control = tree_control
+)
+
+rpart.plot(
+  model2, 
+  main = "Model 2: Community Area + SR Type + Owner Department",
+  fallen.leaves = TRUE
+  )
 
 
 
