@@ -6,9 +6,9 @@ library(jsonlite)
 library(dbplyr)
 library(tidyverse)
 library(readr)
-library(tidygeocoder)
+library(caret)
 library(leaflet)
-library(sf)
+library(lubridate)
 library(ggplot2)
 
 #importing the data
@@ -51,6 +51,7 @@ clean_complaints <- data %>%
     days_to_resolve = as.numeric(
       difftime(closed_date, created_date, units = "days")
     ),
+    #1 = completed within 5 days; 0 = completed after more than 5 days
     quick_resolve = if_else(days_to_resolve <= 5, 1, 0),
     ward = as.numeric(ward),
     community_area = as.numeric(community_area),
@@ -61,12 +62,11 @@ clean_complaints <- data %>%
     status == "Completed",
     !is.na(quick_resolve),
     !is.na(ward),
-    !is.na(longitude),
-    !is.na(latitude),
+    !is.na(community_area),
+    !is.na(owner_department),
     !is.na(sr_type)
   ) %>%
-  select(sr_number, ward, community_area, sr_type, days_to_resolve, quick_resolve, 
-         owner_department, longitude, latitude)
+  select(community_area, sr_type, quick_resolve, owner_department)
 
 #inspect outcomes
 table(clean_complaints$owner_department)
@@ -74,8 +74,15 @@ table(clean_complaints$owner_department)
 table(clean_complaints$quick_resolve)
 
 #train-test split
+set.seed(123)
+train_index <- createDataPartition(
+  factor(clean_complaints$quick_resolve, levels = c(0, 1)),
+  p = 0.80,
+  list = FALSE
+)
 
-
+train_data <- clean_complaints[train_index, ]
+test_data  <- clean_complaints[-train_index, ]
 
 
 
