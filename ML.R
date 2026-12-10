@@ -56,7 +56,8 @@ clean_complaints <- data %>%
     ward = as.numeric(ward),
     community_area = as.numeric(community_area),
     sr_type = as.factor(sr_type),
-    owner_department = as.factor(owner_department)
+    owner_department = as.factor(owner_department),
+    quick_resolve = as.factor(quick_resolve)
   ) %>%
   filter(
     status == "Completed",
@@ -83,6 +84,12 @@ train_index <- createDataPartition(
 
 train_data <- clean_complaints[train_index, ]
 test_data  <- clean_complaints[-train_index, ]
+
+#tree control
+tree_control <- rpart.control(
+  maxdepth = 4,
+  cp = 0.01
+)
 
 
 
