@@ -148,6 +148,8 @@ cat("Test accuracy:", round(acc1_test * 100, 1), "%\n")
 cat("Sensitivity:", round(sens1 * 100, 1), "%\n")
 cat("Specificity:", round(spec1 * 100, 1), "%\n")
 
+#Test accuracy (91.2%) is very close to training accuracy(91.5%). This may because of how simple the model is, sometimes a simple model is better than a more complex one.
+
 #model 2 predictions and accuracy
 pred2_test <- predict(model2, newdata = test_data, type = "class")
 pred2_train <- predict(model2, newdata = train_data, type = "class")
@@ -176,5 +178,5 @@ cat("Test accuracy:", round(acc2_test * 100, 1), "%\n")
 cat("Sensitivity:", round(sens2 * 100, 1), "%\n")
 cat("Specificity:", round(spec2 * 100, 1), "%\n")
 
-
+#Here the test accuracy (91.3%) is very close to training accuracy(91.5%). While very similar to the first model is it slightly better. This may be because of the third predictor allowing for more accuract predictions.
 
