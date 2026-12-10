@@ -97,6 +97,7 @@ model1 <- rpart(
   quick_resolve ~ community_area + sr_type,
   data = train_data,
   method = "class",
+  control = tree_control
 )
 
 rpart.plot(
@@ -119,6 +120,61 @@ rpart.plot(
   fallen.leaves = TRUE
   )
 
+#model1 predictions and accuracy
+pred1_test <- predict(model1, newdata = test_data, type = "class")
+pred1_train <- predict(model1, newdata = train_data, type = "class")
+
+
+confusion1 <- table(
+  Actual = factor(test_data$quick_resolve, levels = c("0", "1")),
+  Predicted = factor(pred1_test, levels = c("0", "1"))
+)
+print(confusion1)
+
+# Metrics for Model 1
+tp1 <- confusion1["1", "1"]
+tn1 <- confusion1["0", "0"]
+fp1 <- confusion1["0", "1"]
+fn1 <- confusion1["1", "0"]
+
+acc1_test <- sum(diag(confusion1)) / sum(confusion1)
+acc1_train <- mean(pred1_train == train_data$quick_resolve)
+sens1 <- tp1 / (tp1 + fn1)
+spec1 <- tn1 / (tn1 + fp1)
+
+cat("\nMODEL 1: Community Area + SR Type\n")
+cat("Training accuracy:", round(acc1_train * 100, 1), "%\n")
+cat("Test accuracy:", round(acc1_test * 100, 1), "%\n")
+cat("Sensitivity:", round(sens1 * 100, 1), "%\n")
+cat("Specificity:", round(spec1 * 100, 1), "%\n")
+
+#model 2 predictions and accuracy
+pred2_test <- predict(model2, newdata = test_data, type = "class")
+pred2_train <- predict(model2, newdata = train_data, type = "class")
+
+
+confusion2 <- table(
+  Actual = factor(test_data$quick_resolve, levels = c("0", "1")),
+  Predicted = factor(pred2_test, levels = c("0", "1"))
+)
+print(confusion2)
+
+# Metrics for Model 2
+tp2 <- confusion2["1", "1"]
+tn2 <- confusion2["0", "0"]
+fp2 <- confusion2["0", "1"]
+fn2 <- confusion2["1", "0"]
+
+acc2_test <- sum(diag(confusion2)) / sum(confusion2)
+acc2_train <- mean(pred2_train == train_data$quick_resolve)
+sens2 <- tp2 / (tp2 + fn2)
+spec2 <- tn2 / (tn2 + fp2)
+
+cat("\nMODEL 2: Community Area + SR Type + Owner Department\n")
+cat("Training accuracy:", round(acc2_train * 100, 1), "%\n")
+cat("Test accuracy:", round(acc2_test * 100, 1), "%\n")
+cat("Sensitivity:", round(sens2 * 100, 1), "%\n")
+cat("Specificity:", round(spec2 * 100, 1), "%\n")
 
 
 
